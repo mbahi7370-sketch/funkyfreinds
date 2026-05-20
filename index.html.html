@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Funky Friends — Restaurant & Café, Fès</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#2d6e4e;
+  --green-light:#3d8a62;
+  --green-dark:#1e4d37;
+  --gold:#c8973a;
+  --gold-light:#f0c060;
+  --cream:#fdf8f0;
+  --cream-dark:#f5edd8;
+  --white:#ffffff;
+  --text:#1a1a1a;
+  --text-mid:#444;
+  --text-soft:#777;
+  --border:#ddd4be;
+  --serif:'Pacifico',cursive;
+  --sans:'Nunito',sans-serif;
+  --r:12px;
+  --r-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--text);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:var(--green);
+  padding:0 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.18);
+}
+.nav-logo{
+  font-family:var(--serif);
+  font-size:22px;color:var(--gold-light);
+  letter-spacing:0.5px;
+}
+.nav-links{display:flex;gap:4px}
+.nav-links a{
+  font-size:13px;font-weight:600;
+  color:rgba(255,255,255,0.8);
+  padding:7px 14px;border-radius:var(--r-sm);
+  transition:background 0.15s,color 0.15s;
+}
+.nav-links a:hover{background:rgba(255,255,255,0.12);color:#fff}
+.nav-order{
+  background:var(--gold)!important;
+  color:#fff!important;
+  font-weight:700!important;
+}
+.nav-order:hover{background:var(--gold-light)!important;color:var(--text)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:0.3s}
+
+/* HERO */
+.hero{
+  min-height:92vh;
+  background:linear-gradient(160deg,var(--green-dark) 0%,var(--green) 55%,#3a7a55 100%);
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:80px 24px 60px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='1.5' fill='%23ffffff' fill-opacity='0.06'/%3E%3C/svg%3E") repeat;
+}
+.hero-badges{
+  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;
+  position:relative;
+}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;
+  padding:5px 14px;border-radius:20px;
+  background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.85);
+  border:1px solid rgba(255,255,255,0.18);
+  backdrop-filter:blur(4px);
+}
+.badge.glovo{background:var(--gold);color:#fff;border-color:var(--gold)}
+.hero-content{position:relative;z-index:1;max-width:680px}
+.hero-content h1{
+  font-family:var(--serif);
+  font-size:clamp(48px,10vw,88px);
+  color:var(--gold-light);
+  line-height:1.05;
+  margin-bottom:6px;
+  text-shadow:0 4px 24px rgba(0,0,0,0.25);
+}
+.hero-content .sub{
+  font-family:var(--serif);
+  font-size:clamp(18px,4vw,28px);
+  color:rgba(255,255,255,0.75);
+  margin-bottom:20px;
+}
+.hero-content p{
+  font-size:16px;color:rgba(255,255,255,0.7);
+  line-height:1.7;max-width:480px;margin:0 auto 36px;
+}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{
+  font-family:var(--sans);font-size:14px;font-weight:700;
+  padding:13px 28px;border-radius:var(--r);border:none;cursor:pointer;
+  transition:transform 0.15s,box-shadow 0.15s,opacity 0.15s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.18)}
+.btn-primary{background:var(--gold);color:#fff}
+.btn-secondary{background:rgba(255,255,255,0.12);color:#fff;border:1.5px solid rgba(255,255,255,0.3)}
+.btn-secondary:hover{background:rgba(255,255,255,0.2)}
+
+.hero-info{
+  display:flex;gap:32px;justify-content:center;flex-wrap:wrap;
+  margin-top:52px;position:relative;z-index:1;
+}
+.info-item{text-align:center}
+.info-item .icon{font-size:24px;margin-bottom:6px}
+.info-item strong{display:block;font-size:13px;font-weight:700;color:rgba(255,255,255,0.9)}
+.info-item span{font-size:12px;color:rgba(255,255,255,0.55)}
+
+/* SECTION WRAPPER */
+.section{max-width:1080px;margin:0 auto;padding:64px 32px}
+.section-title{
+  font-family:var(--serif);
+  font-size:36px;color:var(--green-dark);
+  margin-bottom:6px;
+}
+.section-sub{font-size:14px;color:var(--text-soft);margin-bottom:36px}
+.divider{
+  width:60px;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  border-radius:2px;margin-bottom:12px;
+}
+
+/* MENU NAV */
+.menu-nav{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;
+}
+.menu-tab{
+  font-family:var(--sans);font-size:13px;font-weight:700;
+  padding:8px 18px;border-radius:20px;
+  border:2px solid var(--border);
+  background:var(--white);color:var(--text-mid);
+  cursor:pointer;transition:all 0.18s;
+}
+.menu-tab.active,.menu-tab:hover{
+  background:var(--green);color:#fff;border-color:var(--green);
+}
+
+/* MENU CATEGORY */
+.menu-category{display:none}
+.menu-category.active{display:block}
+.cat-header{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:24px;padding-bottom:14px;
+  border-bottom:2px solid var(--cream-dark);
+}
+.cat-icon{font-size:28px}
+.cat-header h3{font-family:var(--serif);font-size:26px;color:var(--green-dark)}
+
+/* MENU ITEMS */
+.menu-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;
+  margin-bottom:36px;
+}
+.menu-item{
+  background:var(--white);border-radius:var(--r);
+  border:1px solid var(--border);
+  padding:16px 18px;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  transition:box-shadow 0.18s,transform 0.18s;
+}
+.menu-item:hover{box-shadow:0 4px 16px rgba(0,0,0,0.07);transform:translateY(-2px)}
+.item-info{flex:1}
+.item-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.3}
+.item-desc{font-size:12px;color:var(--text-soft);line-height:1.55}
+.item-price{
+  font-size:15px;font-weight:800;
+  color:var(--green);white-space:nowrap;
+  padding:4px 10px;border-radius:var(--r-sm);
+  background:var(--cream-dark);
+  align-self:flex-start;flex-shrink:0;
+}
+
+/* ABOUT */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+}
+.about-img{
+  border-radius:var(--r);overflow:hidden;
+  background:linear-gradient(145deg,var(--green-dark),var(--green-light));
+  height:380px;display:flex;align-items:center;justify-content:center;
+  font-size:80px;
+  box-shadow:8px 8px 0 var(--gold);
+}
+.about-text h2{font-family:var(--serif);font-size:34px;color:var(--green-dark);margin-bottom:12px}
+.about-text p{font-size:15px;color:var(--text-mid);line-height:1.75;margin-bottom:16px}
+.about-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{
+  font-size:12px;font-weight:700;
+  padding:5px 13px;border-radius:20px;
+  background:var(--cream-dark);color:var(--green-dark);
+  border:1px solid var(--border);
+}
+
+/* GLOVO BANNER */
+.glovo-banner{
+  background:linear-gradient(135deg,#00a082 0%,#007a64 100%);
+  border-radius:var(--r);
+  padding:40px 48px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  flex-wrap:wrap;
+}
+.glovo-text h3{
+  font-family:var(--serif);font-size:28px;color:#fff;margin-bottom:8px;
+}
+.glovo-text p{font-size:14px;color:rgba(255,255,255,0.78);max-width:380px;line-height:1.6}
+.glovo-btn{
+  background:#fff;color:#007a64;
+  font-size:15px;font-weight:800;
+  padding:14px 32px;border-radius:var(--r);
+  display:inline-flex;align-items:center;gap:10px;
+  transition:transform 0.15s,box-shadow 0.15s;
+  white-space:nowrap;
+}
+.glovo-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.2)}
+.glovo-logo{font-size:28px}
+
+/* CONTACT */
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:32px;
+}
+.contact-card{
+  background:var(--white);border-radius:var(--r);
+  border:1px solid var(--border);
+  padding:28px;
+}
+.contact-card h4{
+  font-family:var(--serif);font-size:20px;color:var(--green-dark);
+  margin-bottom:18px;
+}
+.contact-row{
+  display:flex;align-items:flex-start;gap:12px;
+  margin-bottom:14px;padding-bottom:14px;
+  border-bottom:1px solid var(--cream-dark);
+}
+.contact-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.c-icon{font-size:20px;min-width:28px;margin-top:2px}
+.c-label{font-size:12px;font-weight:700;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px}
+.c-val{font-size:14px;font-weight:600;color:var(--text)}
+.c-val a{color:var(--green);font-weight:700}
+.map-placeholder{
+  border-radius:var(--r);overflow:hidden;
+  background:linear-gradient(135deg,#d4e8d8,#a8c8b0);
+  height:100%;min-height:240px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;border:1px solid var(--border);
+  cursor:pointer;transition:opacity 0.2s;
+  text-align:center;padding:24px;
+}
+.map-placeholder:hover{opacity:0.9}
+.map-placeholder .map-icon{font-size:40px}
+.map-placeholder p{font-size:13px;color:var(--green-dark);font-weight:600;line-height:1.5}
+.map-placeholder span{font-size:11px;color:#5a8a6a}
+
+/* FOOTER */
+footer{
+  background:var(--green-dark);
+  padding:40px 40px 28px;
+  text-align:center;
+}
+footer .logo{
+  font-family:var(--serif);font-size:26px;color:var(--gold-light);
+  margin-bottom:10px;display:block;
+}
+footer p{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:20px}
+.footer-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.footer-links a{font-size:13px;font-weight:600;color:rgba(255,255,255,0.6);transition:color 0.15s}
+.footer-links a:hover{color:var(--gold-light)}
+.footer-bottom{
+  font-size:11px;color:rgba(255,255,255,0.3);
+  padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{padding:0 18px}
+  .nav-links a:not(.nav-order){display:none}
+  .hamburger{display:flex}
+  .hero{padding:60px 18px 40px}
+  .hero-info{gap:20px}
+  .section{padding:48px 18px}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .about-img{height:220px}
+  .glovo-banner{padding:28px 24px;flex-direction:column;text-align:center}
+  .glovo-text p{max-width:100%}
+  footer{padding:32px 18px 20px}
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-content{animation:fadeUp 0.7s ease both}
+.hero-badges{animation:fadeUp 0.5s ease both}
+.hero-info{animation:fadeUp 0.9s 0.2s ease both}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Funky Friends 🍽️</span>
+  <div class="nav-links">
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="https://glovo.com" target="_blank" class="nav-order">Order on Glovo 🛵</a>
+  </div>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badges">
+      <span class="badge">🍃 Fresh & Local</span>
+      <span class="badge">🇲🇦 Fès, Morocco</span>
+      <span class="badge glovo">🛵 Available on Glovo</span>
+    </div>
+    <h1>Funky Friends</h1>
+    <div class="sub">Restaurant & Café</div>
+    <p>Good vibes, great food. From Moroccan classics to international plates — a place where every meal feels like catching up with friends.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary">🍴 See Our Menu</a>
+      <a href="#contact" class="btn btn-secondary">📍 Find Us</a>
+    </div>
+    <div class="hero-info">
+      <div class="info-item">
+        <div class="icon">📍</div>
+        <strong>46 Bd Ben Mohammed El Alaoui</strong>
+        <span>Fès, Morocco</span>
+      </div>
+      <div class="info-item">
+        <div class="icon">📞</div>
+        <strong>0621 27 07 77</strong>
+        <span>Call us anytime</span>
+      </div>
+      <div class="info-item">
+        <div class="icon">🛵</div>
+        <strong>Glovo Delivery</strong>
+        <span>Order from home</span>
+      </div>
+      <div class="info-item">
+        <div class="icon">⏰</div>
+        <strong>Open Daily</strong>
+        <span>12:00 – 23:00</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="section">
+  <div class="divider"></div>
+  <h2 class="section-title">Our Menu</h2>
+  <p class="section-sub">Fresh ingredients, bold flavors — something for everyone 🌿</p>
+
+  <div class="menu-nav">
+    <button class="menu-tab active" onclick="showCat('salads',this)">🥗 Salads</button>
+    <button class="menu-tab" onclick="showCat('soups',this)">🍲 Soups</button>
+    <button class="menu-tab" onclick="showCat('tacos',this)">🌮 Tacos</button>
+    <button class="menu-tab" onclick="showCat('pasta',this)">🍝 Pasta</button>
+    <button class="menu-tab" onclick="showCat('plat',this)">🍗 Plat</button>
+    <button class="menu-tab" onclick="showCat('skewers',this)">🍢 Skewers</button>
+    <button class="menu-tab" onclick="showCat('crepes',this)">🥞 Crêpes</button>
+    <button class="menu-tab" onclick="showCat('desserts',this)">🍰 Desserts</button>
+  </div>
+
+  <!-- SALADS -->
+  <div id="cat-salads" class="menu-category active">
+    <div class="cat-header"><span class="cat-icon">🥗</span><h3>Salads</h3></div>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><div class="item-name">Shrimp Avocado Salad</div><div class="item-desc">Shrimp, avocado, lettuce, and orange cream sauce</div></div><div class="item-price">75 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Salad Niçoise</div><div class="item-desc">Classic mix of tuna, boiled eggs, green beans, tomatoes and olives</div></div><div class="item-price">60 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Salad Marocaine</div><div class="item-desc">Freshly diced tomatoes, cucumbers, onions, and parsley with olive oil and lemon dressing</div></div><div class="item-price">45 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Salad Funkey Friends ⭐</div><div class="item-desc">A vibrant blend of seasonal fruits, nuts, and mixed greens</div></div><div class="item-price">80 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Salad Variée</div><div class="item-desc">An assortment of fresh vegetables, cheese, and olives</div></div><div class="item-price">90 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Salad Rich</div><div class="item-desc">Luxurious salad with mixed greens, smoked salmon, shrimp, and avocado</div></div><div class="item-price">60 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Salad Caesar</div><div class="item-desc">Crisp lettuce, croutons, parmesan, and Caesar dressing with optional chicken</div></div><div class="item-price">80 DH</div></div>
+    </div>
+  </div>
+
+  <!-- SOUPS -->
+  <div id="cat-soups" class="menu-category">
+    <div class="cat-header"><span class="cat-icon">🍲</span><h3>Soup It Up</h3></div>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><div class="item-name">Harira ❤️</div><div class="item-desc">Local tomato and chickpea soup served with dates and shebbakia</div></div><div class="item-price">35 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Veggie Soup</div><div class="item-desc">Seasonal vegetables and an egg served with bread</div></div><div class="item-price">45 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Curry Lentil Soup</div><div class="item-desc">Spiced lentil soup with curry flavor</div></div><div class="item-price">40 DH</div></div>
+    </div>
+  </div>
+
+  <!-- TACOS -->
+  <div id="cat-tacos" class="menu-category">
+    <div class="cat-header"><span class="cat-icon">🌮</span><h3>Tacos</h3></div>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><div class="item-name">Tacos Minced Meat</div><div class="item-desc">Seasoned minced meat, lettuce, cheese and sauce</div></div><div class="item-price">–</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Tacos Mixed</div><div class="item-desc">Grilled chicken, minced meat, veggies, and cheese</div></div><div class="item-price">–</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Tacos Falafel</div><div class="item-desc">Falafel, fresh veggies, and tahini sauce</div></div><div class="item-price">75 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Chili Bean Tacos</div><div class="item-desc">Spicy chili beans with fresh toppings</div></div><div class="item-price">80 DH</div></div>
+    </div>
+  </div>
+
+  <!-- PASTA -->
+  <div id="cat-pasta" class="menu-category">
+    <div class="cat-header"><span class="cat-icon">🍝</span><h3>Pasta</h3></div>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><div class="item-name">Spaghetti Bolognese</div><div class="item-desc">Fresh tomato, ground beef, and parmesan cheese</div></div><div class="item-price">80 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Carbonara</div><div class="item-desc">Fresh cream with smoked turkey, mushrooms, and garlic</div></div><div class="item-price">–</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Tagliatelle Seafood</div><div class="item-desc">Tagliatelle pasta with a mix of shrimp, mussels, and calamari in creamy garlic sauce</div></div><div class="item-price">110 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Penne Arrabiata</div><div class="item-desc">Penne pasta tossed in a spicy tomato sauce with garlic and chili</div></div><div class="item-price">75 DH</div></div>
+    </div>
+  </div>
+
+  <!-- PLAT -->
+  <div id="cat-plat" class="menu-category">
+    <div class="cat-header"><span class="cat-icon">🍗</span><h3>Plat</h3></div>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Strips</div><div class="item-desc">Tender chicken strips sautéed with creamy sauce and herbs</div></div><div class="item-price">80 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Beef Strips</div><div class="item-desc">Juicy beef strips cooked in a flavorful sauce with herbs</div></div><div class="item-price">90 DH</div></div>
+    </div>
+  </div>
+
+  <!-- SKEWERS -->
+  <div id="cat-skewers" class="menu-category">
+    <div class="cat-header"><span class="cat-icon">🍢</span><h3>Skewers</h3></div>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><div class="item-name">Turkey Skewers</div><div class="item-desc">Grilled turkey skewers marinated with herbs and spices</div></div><div class="item-price">95 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Kefta Skewers</div><div class="item-desc">Minced meat skewers seasoned with traditional spices</div></div><div class="item-price">100 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Mixed Skewers</div><div class="item-desc">A mix of chicken, beef, and turkey skewers</div></div><div class="item-price">80 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Beef Skewers</div><div class="item-desc">Juicy beef skewers marinated in a flavorful sauce</div></div><div class="item-price">110 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Skewers Saucisse</div><div class="item-desc">Grilled sausage skewers with a smoky finish</div></div><div class="item-price">–</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Chicken Steak Skewers</div><div class="item-desc">Grilled chicken steak cooked to perfection</div></div><div class="item-price">–</div></div>
+    </div>
+    <p style="font-size:12px;color:var(--text-soft);margin-top:8px">⚠️ 10% will be added for groups above 5 persons</p>
+  </div>
+
+  <!-- CREPES -->
+  <div id="cat-crepes" class="menu-category">
+    <div class="cat-header"><span class="cat-icon">🥞</span><h3>Crêpes</h3></div>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><div class="item-name">Crêpe Nutella</div><div class="item-desc">Classic crêpe filled with smooth Nutella</div></div><div class="item-price">45 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Crêpe Banana</div><div class="item-desc">Crêpe with fresh banana slices</div></div><div class="item-price">50 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Crêpe Royal</div><div class="item-desc">Premium crêpe with special toppings</div></div><div class="item-price">65 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Crêpe Lotus</div><div class="item-desc">Crêpe filled with Lotus Biscoff cream</div></div><div class="item-price">–</div></div>
+    </div>
+  </div>
+
+  <!-- DESSERTS -->
+  <div id="cat-desserts" class="menu-category">
+    <div class="cat-header"><span class="cat-icon">🍰</span><h3>Dessert Menu</h3></div>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><div class="item-name">Moroccan Pastries</div><div class="item-desc">Traditional homemade Moroccan sweets</div></div><div class="item-price">35 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Cheesecake</div><div class="item-desc">Creamy classic cheesecake with fresh fruit topping</div></div><div class="item-price">35 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Nutella Pancake</div><div class="item-desc">Fluffy pancakes generously filled with Nutella</div></div><div class="item-price">40 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Fruit Salad</div><div class="item-desc">Fresh seasonal fruits, beautifully presented</div></div><div class="item-price">40 DH</div></div>
+      <div class="menu-item"><div class="item-info"><div class="item-name">Jawhara Dessert</div><div class="item-desc">Traditional Moroccan sweet pastry dessert</div></div><div class="item-price">30 DH</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOVO BANNER -->
+<div style="max-width:1080px;margin:0 auto;padding:0 32px 64px">
+  <div class="glovo-banner">
+    <div class="glovo-text">
+      <h3>🛵 Order on Glovo</h3>
+      <p>Don't want to leave the house? Get Funky Friends delivered straight to your door — fast, fresh, and full of flavor.</p>
+    </div>
+    <a href="https://glovoapp.com" target="_blank" class="glovo-btn">
+      <span class="glovo-logo">🟡</span> Order Now on Glovo
+    </a>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--cream-dark)">
+  <div class="section">
+    <div class="about-grid">
+      <div class="about-img">🍽️</div>
+      <div class="about-text">
+        <div class="divider"></div>
+        <h2>A Place for Everyone</h2>
+        <p>Funky Friends is Fès's go-to spot for fresh, flavorful meals in a warm and welcoming atmosphere. Whether you're catching up with friends over coffee, enjoying a hearty lunch, or ordering dinner from the comfort of your home — we've got you covered.</p>
+        <p>From traditional Moroccan harira and pastries to international pasta, tacos, and skewers — our menu is a little bit of everything, made with a lot of love.</p>
+        <div class="about-chips">
+          <span class="chip">🌿 Fresh Ingredients</span>
+          <span class="chip">🇲🇦 Local Flavors</span>
+          <span class="chip">🌍 International Menu</span>
+          <span class="chip">🛵 Glovo Delivery</span>
+          <span class="chip">☕ Café & Drinks</span>
+          <span class="chip">👨‍👩‍👧 Family Friendly</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="divider"></div>
+  <h2 class="section-title">Find Us</h2>
+  <p class="section-sub">Come visit us or give us a call — we're always happy to see you 😊</p>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h4>Contact & Info</h4>
+      <div class="contact-row">
+        <span class="c-icon">📍</span>
+        <div><div class="c-label">Address</div><div class="c-val">46 Boulevard Ben Mohammed El Alaoui, Fès, Morocco</div></div>
+      </div>
+      <div class="contact-row">
+        <span class="c-icon">📞</span>
+        <div><div class="c-label">Phone</div><div class="c-val"><a href="tel:+212621270777">0621 27 07 77</a></div></div>
+      </div>
+      <div class="contact-row">
+        <span class="c-icon">⏰</span>
+        <div><div class="c-label">Hours</div><div class="c-val">Open Daily — 12:00 to 23:00</div></div>
+      </div>
+      <div class="contact-row">
+        <span class="c-icon">🛵</span>
+        <div><div class="c-label">Delivery</div><div class="c-val"><a href="https://glovoapp.com" target="_blank">Order on Glovo →</a></div></div>
+      </div>
+    </div>
+    <a href="https://maps.google.com/?q=46+Boulevard+Ben+Mohammed+El+Alaoui+Fes+Morocco" target="_blank" class="map-placeholder">
+      <div class="map-icon">🗺️</div>
+      <p>46 Boulevard Ben Mohammed El Alaoui<br/>Fès, Morocco</p>
+      <span>Click to open in Google Maps →</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">Funky Friends 🍽️</span>
+  <p>Good food, good vibes — Fès, Morocco</p>
+  <div class="footer-links">
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+212621270777">📞 0621 27 07 77</a>
+    <a href="https://glovoapp.com" target="_blank">🛵 Glovo</a>
+  </div>
+  <div class="footer-bottom">© 2026 Funky Friends Restaurant — Fès, Morocco. All rights reserved.</div>
+</footer>
+
+<script>
+function showCat(id, btn) {
+  document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.menu-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('cat-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
